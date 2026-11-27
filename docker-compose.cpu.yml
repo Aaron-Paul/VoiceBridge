@@ -1,0 +1,10 @@
+services:
+  app:
+    environment:
+      DEVICE: cpu
+      ASR_MODEL: medium
+      ASR_COMPUTE_TYPE: int8
+    deploy:
+      resources:
+        reservations:
+          devices: []

@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    image: voicebridge:latest
+    container_name: voicebridge
+    ports:
+      - "8000:8000"
+    environment:
+      DEVICE: ${DEVICE:-cuda}
+      ASR_MODEL: ${ASR_MODEL:-large-v3-turbo}
+      MT_MODEL: ${MT_MODEL:-nllb-200-distilled-600M}
+      BEAM_SIZE: ${BEAM_SIZE:-1}
+      WAIT_K: ${WAIT_K:-3}
+      MODELS_DIR: /models
+      HF_HOME: /models/hf
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Dual-mode selector + Azure credentials (ignored unless MODE=azure).
+      MODE: ${MODE:-local}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_AD_TOKEN: ${AZURE_OPENAI_AD_TOKEN:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+      AZURE_ASR_DEPLOYMENT: ${AZURE_ASR_DEPLOYMENT:-gpt-4o-transcribe-diarize}
+      AZURE_MT_DEPLOYMENT: ${AZURE_MT_DEPLOYMENT:-gpt-4.1-mini}
+      AZURE_ASR_STREAMING: ${AZURE_ASR_STREAMING:-0}
+    volumes:
+      - models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s
+    restart: unless-stopped
+
+volumes:
+  models:

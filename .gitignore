@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model cache — never commit
+models/
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build
+build/
+dist/
+
+# Host-specific CA bundle used to let `docker build` reach pypi.org through
+# a corporate TLS-inspecting proxy. Never commit — contents are specific to
+# the developer's machine.
+ca-bundle.pem
