@@ -108,8 +108,7 @@ Captions are final-only in this mode (no interim ASR — would burn tokens on re
 
 ## Demo
 
-- Video: *(link once uploaded)*
-- Live link: *(Cloudflare tunnel, intermittent)*
+- Video: https://youtu.be/VCHOYu4mpjc?si=SOdpdc-PlEqGcp5y
 
 ## License
 
